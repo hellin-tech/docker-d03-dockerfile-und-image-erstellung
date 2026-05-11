@@ -1,0 +1,35 @@
+{
+  "name": "D-03: Dockerfile und Image-Erstellung",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "18"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "streetsidesoftware.code-spell-checker-german",
+        "dbaeumer.vscode-eslint"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.fontSize": 14,
+        "workbench.startupEditor": "readme"
+      }
+    }
+  },
+  "postCreateCommand": "cd aufgaben/novatech-api && npm install && echo '' && echo '✅ Umgebung bereit! Node.js und Docker verfügbar.' && docker --version && node --version && echo '' && echo '👉 Starte mit: cat README.md'",
+  "forwardPorts": [3000, 3001],
+  "portsAttributes": {
+    "3000": { "label": "NovaTech API", "onAutoForward": "notify" },
+    "3001": { "label": "Multistage Build", "onAutoForward": "notify" }
+  },
+  "remoteUser": "vscode"
+}

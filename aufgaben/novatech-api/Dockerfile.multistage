@@ -1,0 +1,18 @@
+# TODO: Erstelle ein Multi-Stage Dockerfile
+#
+# Stage 1 ("builder"):
+# - Verwende node:20-alpine
+# - Installiere ALLE Dependencies (inkl. devDependencies)
+# - (In einem echten Projekt: Build/Compile-Schritt hier)
+#
+# Stage 2 ("production"):
+# - Verwende node:20-alpine (frisches Image!)
+# - Kopiere NUR package.json und node_modules aus Stage 1
+# - Kopiere den Quellcode
+# - Setze NODE_ENV=production
+# - Starte den Server
+#
+# Vorteil: Nur Production-Dependencies im finalen Image
+
+# Dein Multi-Stage Dockerfile hier:
+
